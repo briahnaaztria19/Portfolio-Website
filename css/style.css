@@ -601,3 +601,181 @@ nav a:hover { background: #fff; color: #1d1540; }
 @media (prefers-reduced-motion: reduce) {
   .pill { transition: none; }
 }
+
+nav a.is-active { background: #fff; color: #231942; }
+
+.site-header--clear {
+  animation: none;
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+html.contact-page .site-header { right: var(--sbw, 0px); }
+html.contact-page .contact__stage { left: calc(50% - var(--sbw, 0px) / 2); }
+
+.contact {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #140d2b 0%, #221944 40%, #36285f 100%);
+  color: #fff;
+}
+.contact__stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--px) * 1440);
+  height: calc(var(--px) * 1024);
+  transform: translateX(-50%);
+}
+
+.contact__title {
+  --tw: calc(var(--px) * 790);
+  position: absolute;
+  left: calc(var(--px) * 330);
+  top: calc(var(--px) * 150);
+  width: var(--tw);
+  aspect-ratio: 790 / 345;
+  margin: 0;
+  font-weight: inherit;
+}
+.contact__word {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.contact__word text {
+  font-family: "Thei", cursive;
+  font-size: 300px;
+  fill: #fff;
+}
+.contact__tag {
+  position: absolute;
+  left: calc(297 / 790 * 100%);
+  top: calc(87 / 345 * 100%);
+  width: calc(174 / 790 * 100%);
+  height: calc(40 / 345 * 100%);
+  display: grid;
+  place-items: center;
+  background: #b0a0bd;
+  color: #231942;
+  font-size: calc(var(--tw) * 22 / 790);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.contact__tag::before,
+.contact__tag::after {
+  content: "";
+  position: absolute;
+  background: #e2cfea;
+}
+.contact__tag::before {
+  right: calc(var(--tw) * -2 / 790);
+  top: calc(var(--tw) * -12 / 790);
+  bottom: 0;
+  width: calc(var(--tw) * 3 / 790);
+}
+.contact__tag::after {
+  right: calc(var(--tw) * -4.5 / 790);
+  top: calc(var(--tw) * -16 / 790);
+  width: calc(var(--tw) * 8 / 790);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.contact__list {
+  position: absolute;
+  left: calc(var(--px) * 708);
+  top: calc(var(--px) * 506);
+  translate: -50% 0;
+  display: grid;
+  grid-template-columns: calc(var(--px) * 470) auto;
+  row-gap: calc(var(--px) * 14);
+  list-style: none;
+  font-size: max(17px, calc(var(--px) * 28));
+  white-space: nowrap;
+  z-index: 2;
+}
+.contact__list li {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--px) * 22);
+  height: calc(var(--px) * 40);
+}
+.contact__list li:nth-child(1) { grid-area: 1 / 1; }
+.contact__list li:nth-child(2) { grid-area: 1 / 2; }
+.contact__list li:nth-child(3) { grid-area: 2 / 1; }
+.contact__list li:nth-child(4) { grid-area: 2 / 2; }
+.contact__icon {
+  flex: none;
+  width: max(18px, calc(var(--px) * 28));
+  height: max(18px, calc(var(--px) * 28));
+  color: #fff;
+}
+.contact__list a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .18em;
+  transition: color .25s ease;
+}
+.contact__list a:hover { color: #cbb8ef; }
+
+.contact__folder {
+  position: absolute;
+  left: calc(var(--px) * 203);
+  top: calc(var(--px) * 498);
+  width: calc(var(--px) * 1037);
+  height: auto;
+  transform: rotate(9.3deg);
+  filter: drop-shadow(0 calc(var(--px) * 30) calc(var(--px) * 50) rgba(10, 5, 40, .5));
+  z-index: 1;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .contact__stage {
+    left: 0 !important;
+    bottom: auto;
+    top: 0;
+    width: calc(100% - var(--sbw, 0px));
+    height: 100%;
+    transform: none;
+    padding-top: calc(var(--nav-h) + 4vh);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .contact__title {
+    --tw: min(92vw, 520px);
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+  .contact__list {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    margin-top: 4vh;
+    grid-template-columns: auto;
+    row-gap: 16px;
+    font-size: 18px;
+  }
+  .contact__list li:nth-child(n) { grid-area: auto; height: auto; gap: 14px; }
+  .contact__list li:nth-child(1) { order: 1; }
+  .contact__list li:nth-child(2) { order: 2; }
+  .contact__list li:nth-child(3) { order: 3; }
+  .contact__list li:nth-child(4) { order: 4; }
+  .contact__icon { width: 22px; height: 22px; }
+  .contact__folder {
+    left: 50%;
+    top: auto;
+    bottom: calc(-1 * min(60vw, 300px));
+    width: min(110vw, 560px);
+    translate: -50% 0;
+  }
+}

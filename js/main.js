@@ -1,3 +1,12 @@
+if (document.documentElement.classList.contains("contact-page")) {
+  const probe = document.createElement("div");
+  probe.style.cssText = "position:absolute;top:-9999px;width:100px;height:100px;overflow:scroll";
+  document.body.appendChild(probe);
+  const sbw = probe.offsetWidth - probe.clientWidth;
+  probe.remove();
+  document.documentElement.style.setProperty("--sbw", sbw + "px");
+}
+
 const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -20,4 +29,22 @@ if (canHover && !reduceMotion) {
       ["--mx", "--my", "--rx", "--ry"].forEach((v) => img.style.removeProperty(v));
     });
   });
+}
+
+const aboutLink = document.querySelector('nav a[href="#about"]');
+const aboutSections = [document.querySelector("#about"), document.querySelector("#skills")].filter(Boolean);
+
+if (aboutLink && aboutSections.length) {
+  const visible = new Set();
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+      const on = visible.size > 0;
+      aboutLink.classList.toggle("is-active", on);
+      if (on) aboutLink.setAttribute("aria-current", "true");
+      else aboutLink.removeAttribute("aria-current");
+    },
+    { rootMargin: "-45% 0px -45% 0px" }
+  );
+  aboutSections.forEach((s) => spy.observe(s));
 }
