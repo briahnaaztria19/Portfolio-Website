@@ -14,7 +14,7 @@
 </head>
 
 <body>
-    <header class="hero">
+    <header class="site-header">
         <a href="#" class="logo" aria-label="Home">
             <img src="images/logo.png" alt="Logo" />
         </a>
@@ -24,7 +24,9 @@
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
         </nav>
-        
+    </header>
+    
+    <section class="hero" aria-label="Intro">
         <div class="stage">
             <img class="art folder" src="images/folder.png" alt="" />
             
@@ -43,7 +45,69 @@
         <svg class="script" viewBox="0 0 1440 470" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
             <text x="-7" y="460">Portfolio</text>
         </svg>
-    </header>
+    </section>
+    
+    <main>
+        <section class="about" id="about">
+            <h2 class="about__title">
+                <span class="about__hello">Hello! I am</span>
+                <span class="about__name">Briahna</span>
+            </h2>
+            
+            <div class="about__intro">
+                <p>
+                    A <strong>passionate student</strong> from the Philippines currently in Semester 7
+                    studying ICT &amp; Media Design, I am deeply motivated to improve my skills and
+                    knowledge in Media Design. I have a strong passion for UX/UI and graphic design.
+                </p>
+                <p>
+                    I possess a strong determination to learn and grow, always seeking new
+                    opportunities to develop myself further.
+                </p>
+            </div>
+            
+            <ul class="projects">
+                <li class="project-item" style="--i: 0; --img-w: 185.9%; --img-x: -1.4%; --img-y: -12.1%">
+                    <a class="project" href="#">
+                        <span class="project__orb"><span class="project__photo"><img src="images/mobile-budgeting-app.jpg" alt="" /></span></span>
+                        <span class="project__title">Mobile<br />Budgeting App</span>
+                    </a>
+                </li>
+                <li class="project-item" style="--i: 1; --img-w: 157.1%; --img-x: -28.7%; --img-y: -8.5%">
+                    <a class="project" href="#">
+                        <span class="project__orb"><span class="project__photo"><img src="images/heathers-mnl.jpg" alt="" /></span></span>
+                        <span class="project__title">Heathers.<br />MNL</span>
+                    </a>
+                </li>
+                <li class="project-item" style="--i: 2; --img-w: 101%; --img-x: -0.5%; --img-y: -11.4%">
+                    <a class="project" href="#">
+                        <span class="project__orb"><span class="project__photo"><img src="images/asml-digital-humans.jpg" alt="" /></span></span>
+                        <span class="project__title">ASML Digital<br />Humans</span>
+                    </a>
+                </li>
+                <li class="project-item" style="--i: 3; --img-w: 196.3%; --img-x: -64.3%; --img-y: -26.3%">
+                    <a class="project" href="#">
+                        <span class="project__orb"><span class="project__photo"><img src="images/filipino-driver-europe.jpg" alt="" /></span></span>
+                        <span class="project__title">Filipino Driver<br />Europe</span>
+                    </a>
+                </li>
+                <li class="project-item" style="--i: 4; --img-w: 154%; --img-x: -26.5%; --img-y: -0.4%">
+                    <a class="project" href="#">
+                        <span class="project__orb"><span class="project__photo"><img src="images/night-of-the-nerds.jpg" alt="" /></span></span>
+                        <span class="project__title">Night of the<br />Nerds</span>
+                    </a>
+                </li>
+                <li class="project-item" style="--i: 5; --img-w: 134%; --img-x: -17.5%; --img-y: -0.3%">
+                    <a class="project" href="#">
+                        <span class="project__orb"><span class="project__photo"><img src="images/geldrops-muziekcorps.jpg" alt="" /></span></span>
+                        <span class="project__title">Geldrops<br />Muziekcorps</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+    
+    <script src="js/main.js"></script>
 
 </body>
 
