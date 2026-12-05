@@ -15,36 +15,77 @@
 
 <body>
     <header class="site-header">
-        <a href="#" class="logo" aria-label="Home">
+        <a href="#home" class="logo" aria-label="Home">
             <img src="images/logo.png" alt="Logo" />
         </a>
         
         <nav aria-label="Main">
-            <a href="#about">About Me</a>
+            <a href="#home" class="is-active" aria-current="true">Home</a>
+            <a href="#about">About</a>
             <a href="projects.html">Projects</a>
             <a href="contact.html">Contact</a>
         </nav>
     </header>
     
-    <section class="hero" aria-label="Intro">
-        <div class="stage">
-            <img class="art folder" src="images/folder.png" alt="" />
-            
-            <div class="folder-title">
-                <h1>Briahna’s</h1>
-                <p>UX/UI and Graphic Design</p>
+    <section class="skills skills--hero" id="home" aria-labelledby="home-title">
+        <div class="skills__stage">
+            <h1 class="skills__title" id="home-title" aria-label="Briahna’s Portfolio">
+                <span class="tag skills__brand" style="--x: 868; --y: 101; --tw: 120">Briahna’s</span>
+                <svg class="skills__word" viewBox="0 0 1440 1024" aria-hidden="true">
+                    <text x="353" y="271">Portfolio</text>
+                </svg>
+            </h1>
+
+            <img class="skills__photo" src="images/skills-photo.png" alt="Briahna" />
+
+            <div class="skill-group skill-group--tools">
+                <h3 class="tag" style="--x: 258; --y: 320; --tw: 290">Media and Design Tools</h3>
+                <ul class="pills">
+                    <li class="pill" style="--x: 174; --y: 389; --pw: 162">Figma</li>
+                    <li class="pill" style="--x: 348; --y: 389; --pw: 186">Photoshop</li>
+                    <li class="pill" style="--x: 136; --y: 441; --pw: 162">Illustrator</li>
+                    <li class="pill" style="--x: 312; --y: 441; --pw: 176">InDesign</li>
+                    <li class="pill" style="--x: 270; --y: 493; --pw: 162">Canva</li>
+                </ul>
             </div>
-            
-            <img class="art icon icon--figma" src="images/icon-figma.png"       alt="Figma" />
-            <img class="art icon icon--ps"    src="images/icon-photoshop.png"   alt="Photoshop" />
-            <img class="art icon icon--ai"    src="images/icon-illustrator.png" alt="Illustrator" />
-            <img class="art icon icon--id"    src="images/icon-indesign.png"    alt="InDesign" />
-            <img class="art icon icon--canva" src="images/icon-canva.png"       alt="Canva" />
+
+            <div class="skill-group skill-group--ux">
+                <h3 class="tag" style="--x: 886; --y: 320; --tw: 185">UX/UI Design</h3>
+                <ul class="pills">
+                    <li class="pill" style="--x: 916; --y: 389; --pw: 162">Wireframing</li>
+                    <li class="pill" style="--x: 1090; --y: 389; --pw: 186">Usability Testing</li>
+                    <li class="pill" style="--x: 956; --y: 441; --pw: 162">Prototyping</li>
+                    <li class="pill" style="--x: 1132; --y: 441; --pw: 176">UCD Principles</li>
+                    <li class="pill" style="--x: 997; --y: 493; --pw: 162">Visual Design</li>
+                    <li class="pill" style="--x: 1171; --y: 493; --pw: 162">User Research</li>
+                </ul>
+            </div>
+
+            <div class="skill-group skill-group--soft">
+                <h3 class="tag" style="--x: 326; --y: 584; --tw: 153">Soft Skills</h3>
+                <ul class="pills">
+                    <li class="pill" style="--x: 62; --y: 653; --pw: 211">Time Management</li>
+                    <li class="pill" style="--x: 285; --y: 653; --pw: 186">Problem-Solving</li>
+                    <li class="pill" style="--x: 132; --y: 705; --pw: 162">Teamwork</li>
+                    <li class="pill" style="--x: 308; --y: 705; --pw: 176">Communication</li>
+                    <li class="pill" style="--x: 104; --y: 757; --pw: 187">Critical Thinking</li>
+                    <li class="pill" style="--x: 303; --y: 757; --pw: 205">Attention to Detail</li>
+                </ul>
+            </div>
+
+            <div class="skill-group skill-group--dev">
+                <h3 class="tag" style="--x: 967; --y: 584; --tw: 296">Front-End Development</h3>
+                <ul class="pills">
+                    <li class="pill" style="--x: 997; --y: 653; --pw: 162">HTML</li>
+                    <li class="pill" style="--x: 1171; --y: 653; --pw: 186">CSS</li>
+                    <li class="pill" style="--x: 974; --y: 705; --pw: 162">JavaScript</li>
+                    <li class="pill" style="--x: 1150; --y: 705; --pw: 186">Git</li>
+                    <li class="pill" style="--x: 956; --y: 757; --pw: 162">React (Web)</li>
+                    <li class="pill" style="--x: 1130; --y: 757; --pw: 227">React Native (Mobile)</li>
+                    <li class="pill" style="--x: 937; --y: 809; --pw: 162">Flutter</li>
+                </ul>
+            </div>
         </div>
-        
-        <svg class="script" viewBox="0 0 1440 470" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-            <text x="-7" y="460">Portfolio</text>
-        </svg>
     </section>
     
     <main>
@@ -106,66 +147,6 @@
             </ul>
         </section>
 
-        <section class="skills" id="skills" aria-labelledby="skills-title">
-            <div class="skills__stage">
-                <h2 class="skills__title" id="skills-title" aria-label="My Skills">
-                    <span class="tag skills__my" style="--x: 758; --y: 49; --tw: 71">My</span>
-                    <svg class="skills__word" viewBox="0 0 1440 1024" aria-hidden="true">
-                        <text x="399" y="269">Skills</text>
-                    </svg>
-                </h2>
-
-                <img class="skills__photo" src="images/skills-photo.png" alt="Briahna" />
-
-                <div class="skill-group skill-group--tools">
-                    <h3 class="tag" style="--x: 258; --y: 320; --tw: 290">Media and Design Tools</h3>
-                    <ul class="pills">
-                        <li class="pill" style="--x: 174; --y: 389; --pw: 162">Figma</li>
-                        <li class="pill" style="--x: 348; --y: 389; --pw: 186">Photoshop</li>
-                        <li class="pill" style="--x: 136; --y: 441; --pw: 162">Illustrator</li>
-                        <li class="pill" style="--x: 312; --y: 441; --pw: 176">InDesign</li>
-                        <li class="pill" style="--x: 270; --y: 493; --pw: 162">Canva</li>
-                    </ul>
-                </div>
-
-                <div class="skill-group skill-group--ux">
-                    <h3 class="tag" style="--x: 886; --y: 320; --tw: 185">UX/UI Design</h3>
-                    <ul class="pills">
-                        <li class="pill" style="--x: 916; --y: 389; --pw: 162">Wireframing</li>
-                        <li class="pill" style="--x: 1090; --y: 389; --pw: 186">Usability Testing</li>
-                        <li class="pill" style="--x: 956; --y: 441; --pw: 162">Prototyping</li>
-                        <li class="pill" style="--x: 1132; --y: 441; --pw: 176">UCD Principles</li>
-                        <li class="pill" style="--x: 997; --y: 493; --pw: 162">Visual Design</li>
-                        <li class="pill" style="--x: 1171; --y: 493; --pw: 162">User Research</li>
-                    </ul>
-                </div>
-
-                <div class="skill-group skill-group--soft">
-                    <h3 class="tag" style="--x: 326; --y: 584; --tw: 153">Soft Skills</h3>
-                    <ul class="pills">
-                        <li class="pill" style="--x: 62; --y: 653; --pw: 211">Time Management</li>
-                        <li class="pill" style="--x: 285; --y: 653; --pw: 186">Problem-Solving</li>
-                        <li class="pill" style="--x: 132; --y: 705; --pw: 162">Teamwork</li>
-                        <li class="pill" style="--x: 308; --y: 705; --pw: 176">Communication</li>
-                        <li class="pill" style="--x: 104; --y: 757; --pw: 187">Critical Thinking</li>
-                        <li class="pill" style="--x: 303; --y: 757; --pw: 205">Attention to Detail</li>
-                    </ul>
-                </div>
-
-                <div class="skill-group skill-group--dev">
-                    <h3 class="tag" style="--x: 967; --y: 584; --tw: 296">Front-End Development</h3>
-                    <ul class="pills">
-                        <li class="pill" style="--x: 997; --y: 653; --pw: 162">HTML</li>
-                        <li class="pill" style="--x: 1171; --y: 653; --pw: 186">CSS</li>
-                        <li class="pill" style="--x: 974; --y: 705; --pw: 162">JavaScript</li>
-                        <li class="pill" style="--x: 1150; --y: 705; --pw: 186">Git</li>
-                        <li class="pill" style="--x: 956; --y: 757; --pw: 162">React (Web)</li>
-                        <li class="pill" style="--x: 1130; --y: 757; --pw: 227">React Native (Mobile)</li>
-                        <li class="pill" style="--x: 937; --y: 809; --pw: 162">Flutter</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
     </main>
     
     <script src="js/main.js"></script>

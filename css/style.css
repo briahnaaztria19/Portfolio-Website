@@ -469,10 +469,15 @@ nav a:hover { background: #fff; color: #1d1540; }
   height: calc(var(--s) * 11);
   border-radius: 50%;
 }
-.skills__my {
+.skills__brand {
   height: calc(var(--s) * 40);
   font-size: calc(var(--s) * 20);
 }
+
+.skills--hero {
+  background: linear-gradient(180deg, #150f2b 0%, #221a45 45%, #362a62 100%);
+}
+.skills--hero .skills__word text { font-size: 284px; }
 
 .skills { --k: 1.1; }
 .skill-group {
@@ -599,6 +604,12 @@ nav a:hover { background: #fff; color: #1d1540; }
     height: clamp(170px, calc(100dvh - var(--nav-h) - 540px), 380px);
     translate: -2.9% 0;
   }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .skills--hero .skills__title,
+  .skills--hero .skills__title .tag { --s: calc(var(--m) * .44); }
+  .skills--hero .skills__title { margin-left: 0; height: calc(var(--s) * 320); }
 }
 
 @media (prefers-reduced-motion: reduce) {

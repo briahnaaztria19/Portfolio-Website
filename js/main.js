@@ -31,20 +31,22 @@ if (canHover && !reduceMotion) {
   });
 }
 
-const aboutLink = document.querySelector('nav a[href="#about"]');
-const aboutSections = [document.querySelector("#about"), document.querySelector("#skills")].filter(Boolean);
+const spyLinks = [...document.querySelectorAll('nav a[href^="#"]')]
+  .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+  .filter((item) => item.section);
 
-if (aboutLink && aboutSections.length) {
-  const visible = new Set();
+if (spyLinks.length) {
+  const setActive = (id) => {
+    spyLinks.forEach(({ link, section }) => {
+      const on = section.id === id;
+      link.classList.toggle("is-active", on);
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
   const spy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-      const on = visible.size > 0;
-      aboutLink.classList.toggle("is-active", on);
-      if (on) aboutLink.setAttribute("aria-current", "true");
-      else aboutLink.removeAttribute("aria-current");
-    },
+    (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
     { rootMargin: "-45% 0px -45% 0px" }
   );
-  aboutSections.forEach((s) => spy.observe(s));
+  spyLinks.forEach(({ section }) => spy.observe(section));
 }
