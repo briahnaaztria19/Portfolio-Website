@@ -50,3 +50,32 @@ if (spyLinks.length) {
   );
   spyLinks.forEach(({ section }) => spy.observe(section));
 }
+
+const work = document.querySelector(".work");
+if (work) {
+  let settleTimer;
+  const reveal = () => {
+    work.classList.remove("is-resetting");
+    work.classList.add("is-in");
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => work.classList.add("is-settled"), reduceMotion ? 0 : 1000);
+  };
+  const reset = () => {
+    clearTimeout(settleTimer);
+    work.classList.add("is-resetting");
+    work.classList.remove("is-in", "is-settled");
+  };
+  if (reduceMotion || !("IntersectionObserver" in window)) reveal();
+  else {
+    new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.intersectionRatio >= 0.35) {
+            if (!work.classList.contains("is-in")) reveal();
+          } else if (!e.isIntersecting) reset();
+        });
+      },
+      { threshold: [0, 0.35] }
+    ).observe(work);
+  }
+}
